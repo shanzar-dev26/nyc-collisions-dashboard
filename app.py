@@ -21,8 +21,19 @@ st.markdown(
     """
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
-      html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-      .stApp { background-color: #0E1117; color: #E6EDF3; }
+      html, body, [class*="css"] {
+        font-family: 'Inter', sans-serif;
+        color: #FFFFFF;
+      }
+      .stApp {
+        background-color: #0E1117;
+        color: #FFFFFF;
+      }
+
+      /* Force bright white labels & selectbox text */
+      label, .stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4 {
+        color: #FFFFFF !important;
+      }
 
       .hero-banner {
         background: linear-gradient(135deg, #161B22 0%, #101622 65%, #192231 100%);
@@ -48,10 +59,11 @@ st.markdown(
         border: 1px solid #30363D;
         border-radius: 12px;
         padding: 15px 18px;
+        color: #FFFFFF;
       }
       .kpi-label {
         font-size: 11px;
-        color: #8B949E;
+        color: #D0D7DE;
         text-transform: uppercase;
         letter-spacing: 0.06em;
       }
@@ -59,64 +71,71 @@ st.markdown(
         font-family: 'JetBrains Mono', monospace;
         font-size: clamp(20px, 2vw, 28px);
         font-weight: 700;
-        color: #F0F6FC;
+        color: #FFFFFF;
         margin-top: 6px;
       }
-      .kpi-sub { font-size: 12px; color: #8B949E; margin-top: 4px; }
+      .kpi-sub { font-size: 12px; color: #C9D1D9; margin-top: 4px; }
 
       .badge {
         display: inline-flex; align-items: center; padding: 2px 9px;
         border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid #30363D;
       }
-      .badge-exact { background: #0D2818; color: #3FB950; border-color: #238636; }
-      .badge-pace { background: #2A210B; color: #D29922; border-color: #9E6A03; }
-      .badge-est { background: #2B1215; color: #F85149; border-color: #DA3633; }
+      .badge-exact { background: #0D2818; color: #56D364; border-color: #238636; }
+      .badge-pace { background: #2A210B; color: #E3B341; border-color: #9E6A03; }
+      .badge-est { background: #2B1215; color: #FF7B72; border-color: #DA3633; }
 
-      /* Tabs contrast fix */
-      .stTabs [data-baseweb="tab-list"] {
+      /* Tabs white text fix (all Streamlit versions) */
+      div[data-baseweb="tab-list"] {
         gap: 8px;
         flex-wrap: wrap;
-        background: #161B22;
+        background: #161B22 !important;
         padding: 6px;
         border-radius: 10px;
         border: 1px solid #30363D;
       }
-      .stTabs [data-baseweb="tab"] {
-        color: #E6EDF3 !important;
-        background: transparent !important;
+      button[data-baseweb="tab"],
+      div[data-baseweb="tab"] {
+        color: #FFFFFF !important;
+        background: #1F2630 !important;
         border-radius: 8px;
         padding: 8px 14px;
         font-weight: 600;
         opacity: 1 !important;
       }
-      .stTabs [aria-selected="true"] {
+      button[data-baseweb="tab"] p,
+      button[data-baseweb="tab"] span,
+      button[data-baseweb="tab"] div,
+      div[data-baseweb="tab"] p,
+      div[data-baseweb="tab"] span {
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+      }
+      button[data-baseweb="tab"][aria-selected="true"],
+      div[data-baseweb="tab"][aria-selected="true"] {
         color: #FFFFFF !important;
         background: #238636 !important;
-        border-bottom: 2px solid #58A6FF !important;
-      }
-      .stTabs [data-baseweb="tab"] * {
-        color: inherit !important;
+        border-bottom: 2px solid #79C0FF !important;
       }
 
       /* Selectbox & dropdown contrast fix */
       [data-baseweb="select"] > div {
         background-color: #161B22 !important;
-        color: #F0F6FC !important;
-        border-color: #30363D !important;
+        color: #FFFFFF !important;
+        border-color: #484F58 !important;
       }
       [data-baseweb="select"] span,
       [data-baseweb="select"] input,
       [data-baseweb="select"] svg {
-        color: #F0F6FC !important;
-        fill: #F0F6FC !important;
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
       }
       ul[role="listbox"] {
         background-color: #161B22 !important;
-        color: #F0F6FC !important;
-        border: 1px solid #30363D !important;
+        color: #FFFFFF !important;
+        border: 1px solid #484F58 !important;
       }
       ul[role="listbox"] li {
-        color: #F0F6FC !important;
+        color: #FFFFFF !important;
       }
       ul[role="listbox"] li:hover {
         background-color: #238636 !important;
@@ -179,6 +198,24 @@ def fmt_num(v) -> str:
     return "—" if pd.isna(v) else f"{int(round(v)):,}"
 
 
+def style_plotly_white(fig, height=None, hovermode=None):
+    layout_kwargs = dict(
+        template="plotly_dark",
+        paper_bgcolor="#0E1117",
+        plot_bgcolor="#161B22",
+        font=dict(color="#FFFFFF", size=12),
+        xaxis=dict(color="#FFFFFF", tickfont=dict(color="#FFFFFF"), title_font=dict(color="#FFFFFF"), gridcolor="#2A313C"),
+        yaxis=dict(color="#FFFFFF", tickfont=dict(color="#FFFFFF"), title_font=dict(color="#FFFFFF"), gridcolor="#2A313C"),
+        legend=dict(font=dict(color="#FFFFFF"), title_font=dict(color="#FFFFFF")),
+    )
+    if height is not None:
+        layout_kwargs["height"] = height
+    if hovermode is not None:
+        layout_kwargs["hovermode"] = hovermode
+    fig.update_layout(**layout_kwargs)
+    return fig
+
+
 monthly_df = load_monthly_data()
 regional_df = load_regional_data()
 geojson_data = load_geojson()
@@ -190,12 +227,12 @@ if logo_path:
 st.markdown(
     """
     <div class="hero-banner">
-      <h2 style="margin:0;color:#F0F6FC;">Pakistan Traffic Crash Command Center</h2>
+      <h2 style="margin:0;color:#FFFFFF;">Pakistan Traffic Crash Command Center</h2>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;">
         <span class="badge badge-exact">Exact</span>
         <span class="badge badge-pace">Pace</span>
         <span class="badge badge-est">Estimated</span>
-        <span style="color:#8B949E;font-size:13px;">
+        <span style="color:#E6EDF3;font-size:13px;">
           Multi-agency telemetry • Monthly logs in v4 PDF start from 2022 (2000–2021 monthly tables are not in the PDF).
         </span>
       </div>
@@ -254,9 +291,9 @@ with tabs[0]:
     for ag, grp in filtered.groupby("Agency"):
         ag_cards.append(
             f'<div class="agency-card">'
-            f'<div style="font-weight:700;font-size:15px;color:#F0F6FC;">{ag}</div>'
+            f'<div style="font-weight:700;font-size:15px;color:#FFFFFF;">{ag}</div>'
             f'<div class="kpi-sub">{len(grp)} records • {grp["Year"].min()}–{grp["Year"].max()}</div>'
-            f'<div style="margin-top:10px;font-size:13px;color:#C9D1D9;">'
+            f'<div style="margin-top:10px;font-size:13px;color:#FFFFFF;">'
             f'Crashes: <b>{fmt_num(grp["Total_Crashes"].sum())}</b><br>'
             f'Killed: <b>{fmt_num(grp["Killed"].sum())}</b><br>'
             f'Injured: <b>{fmt_num(grp["Injured"].sum())}</b>'
@@ -278,20 +315,15 @@ with tabs[0]:
                     hovertemplate="<b>" + agency + "</b><br>%{x|%b %Y}<br>Killed: %{y:,}<extra></extra>",
                 )
             )
-        fig_line.update_layout(
-            template="plotly_dark",
-            paper_bgcolor="#0E1117",
-            plot_bgcolor="#161B22",
-            hovermode="x unified",
-            height=400,
-        )
+        style_plotly_white(fig_line, height=400, hovermode="x unified")
         st.plotly_chart(fig_line, use_container_width=True)
 
     with c_right:
         st.markdown("### Annual Summary Breakdown")
         yr_sum = filtered.groupby("Year", as_index=False)[["Total_Crashes", "Killed", "Injured", "Serious_Injured"]].sum()
         fig_yr = px.bar(yr_sum, x="Year", y="Killed", template="plotly_dark", title="Fatalities by Year")
-        fig_yr.update_layout(paper_bgcolor="#0E1117", plot_bgcolor="#161B22", height=220, margin=dict(t=36, b=20))
+        style_plotly_white(fig_yr, height=220)
+        fig_yr.update_layout(margin=dict(t=36, b=20))
         st.plotly_chart(fig_yr, use_container_width=True)
         st.dataframe(yr_sum, use_container_width=True, hide_index=True)
 
@@ -332,15 +364,23 @@ with tabs[1]:
 with tabs[2]:
     metric_choice = st.selectbox("Metric", ["Total_Crashes", "Killed", "Injured", "Serious_Injured", "Fatal_Crashes", "Non_Fatal_Crashes"])
     pivot_df = filtered.pivot_table(index="Month", columns="Year", values=metric_choice, aggfunc="sum").reindex(MONTH_ORDER)
-    fig_heat = go.Figure(data=go.Heatmap(z=pivot_df.values, x=[str(c) for c in pivot_df.columns], y=pivot_df.index, colorscale="YlOrRd"))
-    fig_heat.update_layout(template="plotly_dark", paper_bgcolor="#0E1117", plot_bgcolor="#161B22", height=520)
+    fig_heat = go.Figure(
+        data=go.Heatmap(
+            z=pivot_df.values,
+            x=[str(c) for c in pivot_df.columns],
+            y=pivot_df.index,
+            colorscale="YlOrRd",
+            colorbar=dict(tickfont=dict(color="#FFFFFF"), title=dict(text=metric_choice, font=dict(color="#FFFFFF"))),
+        )
+    )
+    style_plotly_white(fig_heat, height=520)
     st.plotly_chart(fig_heat, use_container_width=True)
     st.dataframe(pivot_df, use_container_width=True)
 
 with tabs[3]:
     agg_agency = filtered.groupby(["Agency", "Data_Type"], as_index=False)[["Total_Crashes", "Killed", "Injured"]].sum()
     fig_bar = px.bar(agg_agency, x="Agency", y="Killed", color="Data_Type", barmode="group", template="plotly_dark")
-    fig_bar.update_layout(paper_bgcolor="#0E1117", plot_bgcolor="#161B22")
+    style_plotly_white(fig_bar)
     st.plotly_chart(fig_bar, use_container_width=True)
     st.dataframe(agg_agency, use_container_width=True, hide_index=True)
 
@@ -358,7 +398,7 @@ with tabs[4]:
             color_continuous_scale="OrRd", template="plotly_dark",
         )
         fig_map.update_geos(fitbounds="locations", visible=False)
-        fig_map.update_layout(paper_bgcolor="#0E1117", height=500)
+        style_plotly_white(fig_map, height=500)
         st.plotly_chart(fig_map, use_container_width=True)
         st.dataframe(regional_df, use_container_width=True, hide_index=True)
 
