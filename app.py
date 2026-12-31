@@ -30,7 +30,7 @@ st.markdown(
         color: #FFFFFF;
       }
 
-      /* Force bright white labels & selectbox text */
+      /* Force bright white labels & headings */
       label, .stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4 {
         color: #FFFFFF !important;
       }
@@ -63,7 +63,7 @@ st.markdown(
       }
       .kpi-label {
         font-size: 11px;
-        color: #D0D7DE;
+        color: #FFFFFF;
         text-transform: uppercase;
         letter-spacing: 0.06em;
       }
@@ -74,7 +74,7 @@ st.markdown(
         color: #FFFFFF;
         margin-top: 6px;
       }
-      .kpi-sub { font-size: 12px; color: #C9D1D9; margin-top: 4px; }
+      .kpi-sub { font-size: 12px; color: #E6EDF3; margin-top: 4px; }
 
       .badge {
         display: inline-flex; align-items: center; padding: 2px 9px;
@@ -188,7 +188,11 @@ def load_geojson():
 
 
 def find_logo():
-    for p in [BASE_DIR / "assets" / "logo.png", BASE_DIR / "assets" / "image_a2e59d48.png"]:
+    for p in [
+        BASE_DIR / "assets" / "logo.png",
+        BASE_DIR / "logo.png",
+        BASE_DIR / "assets" / "image_a2e59d48.png",
+    ]:
         if p.exists():
             return p
     return None
@@ -223,23 +227,43 @@ logo_path = find_logo()
 
 if logo_path:
     st.sidebar.image(str(logo_path), use_container_width=True)
-
-st.markdown(
-    """
-    <div class="hero-banner">
-      <h2 style="margin:0;color:#FFFFFF;">Pakistan Traffic Crash Command Center</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;">
-        <span class="badge badge-exact">Exact</span>
-        <span class="badge badge-pace">Pace</span>
-        <span class="badge badge-est">Estimated</span>
-        <span style="color:#E6EDF3;font-size:13px;">
-          Multi-agency telemetry • Monthly logs in v4 PDF start from 2022 (2000–2021 monthly tables are not in the PDF).
-        </span>
-      </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+    c_logo, c_hero = st.columns([1.2, 10], vertical_alignment="center")
+    with c_logo:
+        st.image(str(logo_path), width=76)
+    with c_hero:
+        st.markdown(
+            """
+            <div class="hero-banner">
+              <h2 style="margin:0;color:#FFFFFF;">Pakistan Traffic Crash Command Center</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;">
+                <span class="badge badge-exact">Exact</span>
+                <span class="badge badge-pace">Pace</span>
+                <span class="badge badge-est">Estimated</span>
+                <span style="color:#FFFFFF;font-size:13px;">
+                  Multi-agency telemetry • Monthly logs in v4 PDF start from 2022 (2000–2021 monthly tables are not in the PDF).
+                </span>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+else:
+    st.markdown(
+        """
+        <div class="hero-banner">
+          <h2 style="margin:0;color:#FFFFFF;">Pakistan Traffic Crash Command Center</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;">
+            <span class="badge badge-exact">Exact</span>
+            <span class="badge badge-pace">Pace</span>
+            <span class="badge badge-est">Estimated</span>
+            <span style="color:#FFFFFF;font-size:13px;">
+              Multi-agency telemetry • Monthly logs in v4 PDF start from 2022 (2000–2021 monthly tables are not in the PDF).
+            </span>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 if monthly_df.empty:
     st.error("`data/pakistan_monthly_crashes_v4.csv` nahi mili.")
