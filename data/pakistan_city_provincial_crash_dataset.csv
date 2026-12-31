@@ -1,0 +1,13 @@
+Province_Territory,Region_Type,City_or_Network,Agency,Year,Data_Type,Total_Crashes,Fatal_Crashes,Non_Fatal_Crashes,Persons_Killed,Persons_Injured
+Punjab,Province,Rescue 1122 Punjab (2025 Full Year),Rescue 1122,2025,Exact,493395.0,,,4945.0,577180.0
+Punjab,Province,Punjab Police (PBS 2023 Monthly Avg),PBS,2023,Pace,269.0,269.0,0.0,,
+Khyber Pakhtunkhwa,Province,KP Police (PBS 2023 Monthly Avg),PBS,2023,Pace,236.0,236.0,0.0,,
+Sindh,Province,Karachi (2024 Exact Monthly Log Total),Karachi Traffic Police,2024,Exact,,,,771.0,8174.0
+Sindh,Province,Sindh Police (PBS 2023 Monthly Avg),PBS,2023,Pace,44.0,44.0,0.0,,
+AJK,Territory,AJK Police (PBS 2023 Monthly Avg),PBS,2023,Pace,27.0,27.0,0.0,,
+Islamabad Capital Territory,City,ICT Police (PBS 2023 Monthly Avg),PBS,2023,Pace,15.0,15.0,0.0,,
+Balochistan,Province,Balochistan Police (PBS 2023 Monthly Avg),PBS,2023,Pace,14.0,14.0,0.0,,
+Gilgit-Baltistan,Territory,GB Police (PBS 2023 Monthly Avg),PBS,2023,Pace,7.0,7.0,0.0,,
+National,National,NHMP Motorways & Highways (FY 2025-26),NHMP,2026,Exact,727.0,385.0,342.0,643.0,1451.0
+National,National,NHMP Motorways & Highways (FY 2022-23),NHMP,2023,Exact,402.0,263.0,139.0,,
+National,National,Pakistan Police National (PBS FY 2022-23),PBS,2023,Exact,9008.0,4332.0,4676.0,5292.0,10932.0
