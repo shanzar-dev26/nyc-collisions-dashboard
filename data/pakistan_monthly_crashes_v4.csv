@@ -1,0 +1,73 @@
+Year,Month,Agency,Location,Data_Type,Total_Crashes,Fatal_Crashes,Non_Fatal_Crashes,Killed,Injured,Serious_Injured
+2022,July,NHMP,Motorways & National Highways,Exact,52.0,27.0,25.0,,,
+2022,August,NHMP,Motorways & National Highways,Exact,39.0,28.0,11.0,,,
+2022,September,NHMP,Motorways & National Highways,Exact,26.0,20.0,6.0,,,
+2022,October,NHMP,Motorways & National Highways,Exact,32.0,21.0,11.0,,,
+2022,November,NHMP,Motorways & National Highways,Exact,39.0,22.0,17.0,,,
+2022,December,NHMP,Motorways & National Highways,Exact,34.0,18.0,16.0,,,
+2023,January,NHMP,Motorways & National Highways,Exact,27.0,17.0,10.0,,,
+2023,February,NHMP,Motorways & National Highways,Exact,34.0,23.0,11.0,,,
+2023,March,NHMP,Motorways & National Highways,Exact,26.0,18.0,8.0,,,
+2023,April,NHMP,Motorways & National Highways,Exact,32.0,27.0,5.0,,,
+2023,May,NHMP,Motorways & National Highways,Exact,26.0,19.0,7.0,,,
+2023,June,NHMP,Motorways & National Highways,Exact,35.0,23.0,12.0,,,
+2025,July,NHMP,Motorways & National Highways,Exact,57.0,32.0,25.0,55.0,160.0,
+2025,August,NHMP,Motorways & National Highways,Exact,60.0,27.0,33.0,50.0,107.0,
+2025,September,NHMP,Motorways & National Highways,Exact,61.0,34.0,27.0,61.0,130.0,
+2025,October,NHMP,Motorways & National Highways,Exact,55.0,33.0,22.0,66.0,135.0,
+2025,November,NHMP,Motorways & National Highways,Exact,73.0,39.0,34.0,59.0,146.0,
+2025,December,NHMP,Motorways & National Highways,Exact,62.0,29.0,33.0,46.0,139.0,
+2026,January,NHMP,Motorways & National Highways,Exact,49.0,23.0,26.0,39.0,88.0,
+2026,February,NHMP,Motorways & National Highways,Exact,63.0,34.0,29.0,67.0,111.0,
+2026,March,NHMP,Motorways & National Highways,Exact,71.0,36.0,35.0,50.0,120.0,
+2026,April,NHMP,Motorways & National Highways,Exact,60.0,39.0,21.0,45.0,99.0,
+2026,May,NHMP,Motorways & National Highways,Exact,58.0,33.0,25.0,65.0,92.0,
+2026,June,NHMP,Motorways & National Highways,Exact,58.0,26.0,32.0,40.0,124.0,
+2024,January,Karachi Traffic Police,Karachi,Exact,,,,94.0,734.0,
+2024,February,Karachi Traffic Police,Karachi,Exact,,,,57.0,720.0,
+2024,March,Karachi Traffic Police,Karachi,Exact,,,,49.0,521.0,
+2024,April,Karachi Traffic Police,Karachi,Exact,,,,64.0,490.0,
+2024,May,Karachi Traffic Police,Karachi,Exact,,,,48.0,464.0,
+2024,June,Karachi Traffic Police,Karachi,Exact,,,,73.0,649.0,
+2024,July,Karachi Traffic Police,Karachi,Exact,,,,35.0,627.0,
+2024,August,Karachi Traffic Police,Karachi,Exact,,,,45.0,521.0,
+2024,September,Karachi Traffic Police,Karachi,Exact,,,,70.0,781.0,
+2024,October,Karachi Traffic Police,Karachi,Exact,,,,66.0,980.0,
+2024,November,Karachi Traffic Police,Karachi,Exact,,,,90.0,989.0,
+2024,December,Karachi Traffic Police,Karachi,Exact,,,,80.0,700.0,
+2024,January,Rescue 1122,Punjab,Exact,30063.0,,,266.0,32420.0,
+2024,February,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,March,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,April,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,May,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,June,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,July,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,August,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,September,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,October,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,November,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2024,December,Rescue 1122,Punjab,Pace,39772.0,,,352.0,42890.0,
+2025,January,Rescue 1122,Punjab,Exact,38791.0,,,389.0,45380.0,
+2025,February,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,March,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,April,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,May,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,June,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,July,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,August,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,September,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,October,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,November,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2025,December,Rescue 1122,Punjab,Pace,41328.0,,,414.0,48345.0,
+2026,January,Rescue 1122,Punjab,Estimated,40500.0,,,418.0,,21100.0
+2026,February,Rescue 1122,Punjab,Exact,37938.0,,,410.0,,19773.0
+2026,March,Rescue 1122,Punjab,Estimated,41000.0,,,420.0,,21500.0
+2026,April,Rescue 1122,Punjab,Estimated,41500.0,,,425.0,,21800.0
+2026,May,Rescue 1122,Punjab,Exact,43160.0,,,434.0,,23013.0
+2026,June,Rescue 1122,Punjab,Estimated,42000.0,,,430.0,,22100.0
+2026,July,Rescue 1122,Punjab,Estimated,42200.0,,,432.0,,22200.0
+2026,August,Rescue 1122,Punjab,Estimated,42800.0,,,438.0,,22500.0
+2026,September,Rescue 1122,Punjab,Estimated,43500.0,,,445.0,,22900.0
+2026,October,Rescue 1122,Punjab,Exact,44797.0,,,464.0,,23543.0
+2026,November,Rescue 1122,Punjab,Estimated,43500.0,,,445.0,,22900.0
+2026,December,Rescue 1122,Punjab,Estimated,43500.0,,,445.0,,22900.0
