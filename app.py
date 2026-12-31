@@ -23,6 +23,7 @@ st.markdown(
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
       html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
       .stApp { background-color: #0E1117; color: #E6EDF3; }
+
       .hero-banner {
         background: linear-gradient(135deg, #161B22 0%, #101622 65%, #192231 100%);
         border: 1px solid #30363D;
@@ -62,6 +63,7 @@ st.markdown(
         margin-top: 6px;
       }
       .kpi-sub { font-size: 12px; color: #8B949E; margin-top: 4px; }
+
       .badge {
         display: inline-flex; align-items: center; padding: 2px 9px;
         border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid #30363D;
@@ -69,6 +71,57 @@ st.markdown(
       .badge-exact { background: #0D2818; color: #3FB950; border-color: #238636; }
       .badge-pace { background: #2A210B; color: #D29922; border-color: #9E6A03; }
       .badge-est { background: #2B1215; color: #F85149; border-color: #DA3633; }
+
+      /* Tabs contrast fix */
+      .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        flex-wrap: wrap;
+        background: #161B22;
+        padding: 6px;
+        border-radius: 10px;
+        border: 1px solid #30363D;
+      }
+      .stTabs [data-baseweb="tab"] {
+        color: #E6EDF3 !important;
+        background: transparent !important;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-weight: 600;
+        opacity: 1 !important;
+      }
+      .stTabs [aria-selected="true"] {
+        color: #FFFFFF !important;
+        background: #238636 !important;
+        border-bottom: 2px solid #58A6FF !important;
+      }
+      .stTabs [data-baseweb="tab"] * {
+        color: inherit !important;
+      }
+
+      /* Selectbox & dropdown contrast fix */
+      [data-baseweb="select"] > div {
+        background-color: #161B22 !important;
+        color: #F0F6FC !important;
+        border-color: #30363D !important;
+      }
+      [data-baseweb="select"] span,
+      [data-baseweb="select"] input,
+      [data-baseweb="select"] svg {
+        color: #F0F6FC !important;
+        fill: #F0F6FC !important;
+      }
+      ul[role="listbox"] {
+        background-color: #161B22 !important;
+        color: #F0F6FC !important;
+        border: 1px solid #30363D !important;
+      }
+      ul[role="listbox"] li {
+        color: #F0F6FC !important;
+      }
+      ul[role="listbox"] li:hover {
+        background-color: #238636 !important;
+        color: #FFFFFF !important;
+      }
     </style>
     """,
     unsafe_allow_html=True,
@@ -137,7 +190,7 @@ if logo_path:
 st.markdown(
     """
     <div class="hero-banner">
-      <h2 style="margin:0;">Pakistan Traffic Crash Command Center</h2>
+      <h2 style="margin:0;color:#F0F6FC;">Pakistan Traffic Crash Command Center</h2>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;">
         <span class="badge badge-exact">Exact</span>
         <span class="badge badge-pace">Pace</span>
@@ -225,7 +278,13 @@ with tabs[0]:
                     hovertemplate="<b>" + agency + "</b><br>%{x|%b %Y}<br>Killed: %{y:,}<extra></extra>",
                 )
             )
-        fig_line.update_layout(template="plotly_dark", paper_bgcolor="#0E1117", plot_bgcolor="#161B22", hovermode="x unified", height=400)
+        fig_line.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="#0E1117",
+            plot_bgcolor="#161B22",
+            hovermode="x unified",
+            height=400,
+        )
         st.plotly_chart(fig_line, use_container_width=True)
 
     with c_right:
